@@ -1,0 +1,395 @@
+/* Import de la police Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+/* --- Variables et Réinitialisation de Base --- */
+:root {
+    /* Couleurs */
+    --color-primary: #00ff00; 
+    --color-background: #1a1a1a; /* Fond Principal Sombre */
+    --color-card-background: #282828; /* Fond des Cartes Légèrement Plus Clair */
+    --color-text-light: #ffffff;
+    --color-text-muted: #aaaaaa;
+    --color-border: #333333;
+
+    /* Typographie */
+    --font-family: 'Inter', sans-serif;
+    --max-width: 1200px;
+    --spacing-lg: 60px;
+    --spacing-md: 40px;
+    --spacing-sm: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-background);
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-light);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+/* --- Typographie --- */
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+}
+/* Style pour le h3 dans la section hero (LA TECH. À L'ÉTAT PUR) */
+.hero .subtitle { 
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    color: var(--color-text-light);
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+    max-width: 500px; 
+}
+
+/* --- Boutons --- */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+    font-size: 0.9rem;
+}
+
+.btn.primary {
+    background-color: var(--color-primary);
+    color: var(--color-background); 
+    border: 2px solid var(--color-primary);
+}
+
+.btn.primary:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.btn.secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    padding: 8px 20px;
+}
+
+.btn.secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* --- Header & Navigation --- */
+
+.header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-primary);
+}
+
+.nav a {
+    margin-left: var(--spacing-md);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--color-text-light);
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    padding: 5px 0;
+}
+
+/* Mise en évidence du lien "RC & Drones" (deuxième lien) */
+.nav a:nth-child(2) { 
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.nav a:hover {
+    color: var(--color-primary);
+}
+
+/* Style spécifique pour le panier */
+.nav a:last-child {
+    font-weight: 600;
+    background-color: #333;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* --- Section Hero (Bannière Principale) --- */
+.hero {
+    display: flex;
+    align-items: center;
+    background-color: #000; 
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .container {
+    padding: var(--spacing-lg) var(--spacing-sm);
+    z-index: 1; 
+}
+
+.hero-image-container {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60%; 
+    height: 100%;
+    overflow: hidden;
+    /* Coupe en biseau à gauche comme la maquette */
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%); 
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9; 
+}
+
+/* Ajustement du contenu Hero pour qu'il soit sur la moitié gauche */
+.hero .container {
+    max-width: 50%; 
+    padding-left: calc((100% - var(--max-width)) / 2 + var(--spacing-sm)); 
+    margin: 0;
+}
+
+/* Contenu sur mobile */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        min-height: auto;
+    }
+
+    .hero .container {
+        max-width: 100%;
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+
+    .hero-image-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        clip-path: none;
+    }
+}
+
+/* --- Section Produits --- */
+.products {
+    padding: var(--spacing-lg) 0;
+    background-color: var(--color-background);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.product-card {
+    background-color: var(--color-card-background);
+    border-radius: 4px;
+    overflow: hidden;
+    padding-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+.product-card .image-box {
+    height: 200px;
+    overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    margin-top: 0;
+    padding: 0 var(--spacing-sm);
+}
+
+.product-card p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-sm);
+    padding: 0 var(--spacing-sm);
+    min-height: 50px; 
+}
+
+/* --- Section Manifeste (Statistiques) --- */
+.eco-manifesto {
+    padding: var(--spacing-lg) 0;
+    background-color: var(--color-background);
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-md) 0;
+    padding: 0 var(--spacing-sm);
+}
+
+/* Style des statistiques rétabli : bordure vert citron et fond légèrement vert */
+.stat-item {
+    text-align: center;
+    padding: var(--spacing-md);
+    /* border: 1px solid var(--color-primary);  */
+    border-radius: 4px;
+    min-width: 200px;
+    /* background-color: rgba(0, 255, 0, 0.05);  */
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+    line-height: 1;
+}
+
+.stat-label {
+    font-weight: 400;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+}
+
+.manifesto-text {
+    text-align: center;
+    color: var(--color-text-muted);
+    max-width: 700px;
+    margin: var(--spacing-md) auto 0;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-sm);
+    }
+    
+    .stat-item {
+        min-width: 80%;
+    }
+}
+
+
+/* --- Footer --- */
+
+.footer {
+    background-color: #000;
+    border-top: 1px solid var(--color-border);
+    padding: 15px 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links a {
+    color: var(--color-text-muted);
+    margin-left: var(--spacing-md);
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+    .footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-links {
+        margin-top: 10px;
+    }
+    
+    .footer-links a {
+        margin: 0 10px;
+    }
+}
